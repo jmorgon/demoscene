@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mrdoob's demoscene collection</title>
+    <title>dEcRuNcHeR demoscene collection</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
     <style>
     body {
         margin: 0;
         padding: 20px;
         background: #1a1a1a;
         color: #fff;
-        font-family: Arial, sans-serif;
+        font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
     }
     a {
         color: #fff;
@@ -171,11 +173,117 @@
     .modal-close:hover {
         color: #fff;
     }
-  </style>
+
+
+
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+
+        #player{
+            width: 320px;
+            background-color: #1a1a1a;
+            border: 1px solid #666666;
+            padding: 6px;
+            border-radius: 5px;
+            margin: auto;
+        }
+
+        #play{
+            border-radius: 5px;
+            display: inline-block;
+            padding: 8px;
+            border: 1px solid #666666;
+            background-color: #1a1a1a;;
+            width: 80px;
+            height: 36px;
+            text-align: center;
+            box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.3);
+            font-size: 16px;
+        }
+
+        #play:hover{
+            background-color: #666666;
+            cursor: pointer;
+        }
+
+        #songname{
+            padding: 4px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #666666;
+            font-size: 12px;
+        }
+
+        .range{
+            font-size: 10px;
+            padding: 16px 6px 6px 6px;
+            display: inline-block;
+            width: 80px;
+        }
+
+        .range.wide{
+            width: 215px;
+            float: right;
+        }
+
+        .range input{
+            display: block;
+            width: 100%;
+        }
+
+        #scope{
+            border: 1px solid #666666;
+            height: 36px;
+            display: inline-block;
+            width: 215px;
+            float: right;
+            border-radius: 5px;
+        }
+
+        #playlist{
+            width: 320px;
+            background-color: #1a1a1a;;
+            border: 1px solid #666666;
+            padding: 6px;
+            border-radius: 5px;
+            margin: 4px auto;
+        }
+
+        #playlist h2{
+            padding: 4px;
+            margin: 10px 0 4px 0;
+            font-size: 12px;
+        }
+
+        #playlist ul{
+            margin: 0;
+            padding: 0;
+        }
+
+        #playlist ul li{
+            list-style: none;
+            padding: 6px;
+            font-size: 12px;
+            border-top: 1px solid #666666;
+            color: #6b6b6b;
+        }
+
+        #playlist ul li:hover{
+            background-color: white;
+            cursor: pointer;
+        }
+    
+</style>
 </head>
+
 <body>
-    <h1><a href="https://www.pouet.net/">favorite</a> demoscene collection</h1> 
-    <p style="text-align: center; color: #666; font-size: 14px; margin-top: -20px; margin-bottom: 30px;" data-build-time="2025-11-23T14:46:10.007Z">36 prods · last updated <span id="last-updated">just now</span></p>
+    <h1><a href="https://www.pouet.net/lists.php?which=321" target="_blank">favorite</a> demoscene collection</h1> 
+    <p style="text-align: center; color: #666; font-size: 14px; margin-top: -20px; margin-bottom: 30px;" data-build-time="2025-11-08T10:37:00.056Z">35 prods
+    <!-- · last updated <span id="last-updated">just now</span></p> -->
     <div class="grid">
 
         <div class="demo" 
@@ -499,16 +607,6 @@
             <div class="demo-image" style="background-image: url('img/00000479.gif');"></div>
         </div>
         <div class="demo" 
-            data-prodid="5265"
-            data-title="Jesus on E's"
-            data-group="LSD"
-            data-youtube="zxuX23HIdt8"
-            data-url="https://www.pouet.net/prod.php?which=5265"
-            data-date="Oct 1992"
-            onclick="openModalFromElement(this)">
-            <div class="demo-image" style="background-image: url('img/00005265.jpg');"></div>
-        </div>
-        <div class="demo" 
             data-prodid="1274"
             data-title="Unreal"
             data-group="Future Crew"
@@ -540,10 +638,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        Made with <a href="build.js">this</a></a>.
-    </div>
+
     
     <!-- Modal -->
     <div id="modal" class="modal-overlay" onclick="closeModal(event)">
@@ -566,6 +661,40 @@
             </div>
         </div>
     </div>
+    <h1></h1>
+    <div id="player">
+    <div id="songname">Loading song ...</div>
+    <div id="play">Play</div>
+    <div id="scope"></div>
+    <div class="range">
+        Volume
+        <input id="volume" type="range" min="0" max="100" value="70">
+    </div>
+    <div class="range wide">
+        Progress
+        <input id="progress" type="range" min="0" max="100" value="0">
+    </div>
+</div>
+
+
+<div id="playlist">
+    <h2>Playlist</h2>
+   <ul>
+       <li onclick="play('music/ambpower.mod')">Amb Powers</li>
+       <li onclick="play('music/elysium.mod')">Elysium</li>
+       <li onclick="play('music/desertdawn.mod')">Desert Dawn</li>
+       <li onclick="play('music/nexus7.mod')">Nexus 7</li>
+       <li onclick="play('music/logos&scrollers.mod')">Logos & Scrollers by Hoffman</li>
+   </ul>
+</div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+        made with <a href="build.js" target="_blank">this</a> & <a href="https://www.stef.be/bassoontracker" target="_blank">bassontracker</a>
+    </div>
+
+
     
     <script>
         
@@ -664,5 +793,183 @@
         // Update on page load
         updateRelativeTime();
     </script>
+
+
+<script src="lib//bassoonplayer-min.js" type="module"></script>
+<script>
+    var playItem;
+    var autoPlay = false;
+    var scopeActive = true;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var playButton = document.getElementById("play");
+        var progressBar = document.getElementById("progress");
+        var volumeBar = document.getElementById("volume");
+        var songName = document.getElementById("songname");
+
+        // create canvas to display scope
+        var scopeCanvas = document.createElement("canvas");
+        var scopeWidth = scopeCanvas.width = 215;
+        var scopeHeight = scopeCanvas.height = 34;
+        var scope = scopeCanvas.getContext("2d");
+        scopeCanvas.onclick = function(){
+            scopeActive = !scopeActive;
+            clearScope();
+        };
+        document.getElementById("scope").appendChild(scopeCanvas);
+
+        BassoonTracker.init(true);
+
+        var analyser = BassoonTracker.audio.context.createAnalyser();
+        analyser.smoothingTimeConstant = 0.85;
+
+
+        if (!BassoonTracker.audio.context){
+            songName.innerHTML = "Sorry<br>Your browser does not support WebAudio.<br>Supported browsers are Chrome, Firefox, Safari and Edge";
+        }else{
+
+            var demoMod = "music/amb-power.mod";
+
+            var startTime;
+            var wasPlaying;
+            var patternLength;
+            var songLength;
+
+            playItem = function(url){
+                stopPlay();
+                songName.innerHTML = "Select a track";
+                BassoonTracker.load(url).then(function(){
+                    var song = BassoonTracker.getSong();
+                    songName.innerHTML = song.title;
+
+                    // We could loop over all the patterns to get the real length, but a rough estimate is good enough.
+                    patternLength = song.patterns[song.patternTable[0]].length;
+                    songLength = song.length*patternLength;
+
+                    // only autostart
+                    if (autoPlay) togglePlay();
+                });
+            };
+
+            // setup UI
+
+            playButton.onclick = function(){
+                autoPlay = true;
+                togglePlay();
+            };
+
+            // setup progress bar to seek into the song
+            progressBar.oninput = function(){
+                wasPlaying = wasPlaying || BassoonTracker.isPlaying();
+                stopPlay();
+            };
+            progressBar.onchange = function(){
+                // align to start of pattern
+                var songPos = Math.floor((songLength*progressBar.value/100)/patternLength);
+                BassoonTracker.setCurrentSongPosition(songPos);
+                if (wasPlaying) togglePlay();
+                wasPlaying = false;
+            };
+
+            // setup progress bar to seek into the song
+            volumeBar.oninput = volumeBar.onchange = function(){
+                BassoonTracker.audio.masterVolume.gain.cancelScheduledValues(0);
+                BassoonTracker.audio.masterVolume.gain.setValueAtTime(volumeBar.value/100,0);
+            };
+
+
+
+
+            // setup simple timer
+            // this has nothing to do with audio playback, it's only used to update the UI once in a while;
+            requestAnimationFrame(function loop(){
+                if (startTime){
+
+                    if (BassoonTracker.isPlaying()){
+                        var time = new Date().getTime() - startTime;
+                        var state = BassoonTracker.getStateAtTime(time);
+                        if (state){
+                            var currentPos = state.songPos*patternLength + state.patternPos;
+                            var percentage = currentPos*100/songLength;
+                            progressBar.value = percentage;
+                        }
+                    }
+                    if (scopeActive) renderScope();
+                }
+                requestAnimationFrame(loop)
+            });
+
+            // load first song
+            playItem(demoMod);
+        }
+
+
+
+        function togglePlay(){
+            BassoonTracker.togglePlay();
+            if (BassoonTracker.isPlaying()){
+                BassoonTracker.audio.cutOffVolume.connect(analyser);
+                startTime = new Date().getTime();
+                playButton.innerHTML = "\u23F8";
+            }else{
+                playButton.innerHTML = "\u25B6";
+            }
+        }
+
+        function stopPlay(){
+            BassoonTracker.stop();
+            playButton.innerHTML = "\u25B6";
+        }
+
+        // render a frequency scope
+        function renderScope(){
+            scope.clearRect(0,0,scopeWidth,scopeHeight);
+            scope.fillStyle = '#99ff33';
+
+            analyser.fftSize = 128;
+            var bufferLength = analyser.frequencyBinCount;
+            var dataArray = new Uint8Array(bufferLength);
+
+            var lowTreshold = 8;
+            var highTreshold = 8;
+            var max = bufferLength-highTreshold;
+
+            var visualBufferLength = bufferLength - lowTreshold - highTreshold;
+
+            analyser.getByteFrequencyData(dataArray);
+
+            var barWidth = (scopeWidth - visualBufferLength) / visualBufferLength;
+            var barHeight;
+            var wx = 0;
+
+            // only display range
+
+            for(var i = lowTreshold; i < max; i++) {
+                barHeight = dataArray[i] * (scopeHeight + (i * 2.5)) / 750;
+                scope.fillRect(wx,scopeHeight-barHeight,barWidth,barHeight);
+
+                wx += barWidth + 1;
+            }
+        }
+
+        function clearScope(){
+            scope.clearRect(0,0,scopeWidth,scopeHeight);
+            scope.fillStyle = '#CCCCCC';
+            scope.font = "18px sans-serif";
+            if (!scopeActive){
+                scope.fillText("inactive",10,scopeHeight/2 + 6);
+            }
+        }
+
+
+    });
+
+    function play(url){
+        autoPlay = true;
+        if (playItem) playItem(url);
+    }
+
+</script>
+
 </body>
 </html>
